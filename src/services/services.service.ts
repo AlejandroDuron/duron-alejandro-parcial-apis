@@ -12,13 +12,7 @@ export class ServicesService {
         private readonly usersService: UsersService,
     ) { }
 
-    async createService(
-        title: string,
-        category: string,
-        description: string,
-        price: number,
-        creatorId: number,
-    ): Promise<Service> {
+    async createService(title: string, category: string, description: string, price: number, creatorId: number,): Promise<Service> {
         const provider = await this.usersService.findUserById(creatorId);
 
         if (!provider) {
